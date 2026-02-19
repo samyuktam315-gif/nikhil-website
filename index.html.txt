@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Nikhil ❤️</title>
+
+<style>
+body {
+  margin:0;
+  font-family: Arial;
+  background: linear-gradient(to bottom, #fff0f5, #ffe4ec);
+  text-align:center;
+  color:#444;
+}
+
+section {
+  padding:50px 20px;
+}
+
+h1, h2 {
+  color:#e91e63;
+}
+
+button {
+  padding:10px 20px;
+  border:none;
+  background:#e91e63;
+  color:white;
+  border-radius:20px;
+  cursor:pointer;
+  margin-top:15px;
+}
+
+button:hover {
+  background:#c2185b;
+}
+
+img {
+  width:300px;
+  border-radius:20px;
+  margin-top:20px;
+}
+
+iframe {
+  margin-top:20px;
+  border-radius:15px;
+}
+
+.heart {
+  position:fixed;
+  color:#ff6fa5;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float {
+  0% { transform: translateY(100vh); }
+  100% { transform: translateY(-10vh); }
+}
+</style>
+</head>
+
+<body>
+
+<section>
+<h1>Hi Nikhil ❤️</h1>
+<p>From Samyukta, with all my love 💕</p>
+</section>
+
+<section>
+<h2>Countdown to April 15 💍</h2>
+<p id="countdown"></p>
+</section>
+
+<section>
+<h2>Our Memories 📸</h2>
+<img id="slide" src="photo1.jpg">
+</section>
+
+<section>
+<h2>Why I Love You 🥺</h2>
+<button onclick="newReason()">Click Here</button>
+<p id="reason"></p>
+</section>
+
+<section>
+<h2>Our Songs 🎶</h2>
+
+<iframe width="300" height="200"
+src="https://www.youtube.com/embed/R5CxtjmrIE4"
+frameborder="0"
+allowfullscreen>
+</iframe>
+
+<br>
+
+<iframe width="300" height="200"
+src="https://www.youtube.com/embed/-YlmnPh-6rE"
+frameborder="0"
+allowfullscreen>
+</iframe>
+
+</section>
+
+<section>
+<h2>A Letter For You 💌</h2>
+<p>
+Nikhil,  
+You are my peace, my happiness, and my safest place.  
+Loving you is the easiest thing I’ve ever done.  
+Forever yours,  
+Samyukta 🤍
+</p>
+</section>
+
+<script>
+
+var reasons = [
+"You make me laugh even on my worst days 😭",
+"You are my favourite person 🥹",
+"You make life beautiful ✨"
+];
+
+function newReason(){
+  var random = reasons[Math.floor(Math.random()*reasons.length)];
+  document.getElementById("reason").innerText = random;
+}
+
+var slides = [
+"photo1.jpg",
+"photo2.jpg",
+"photo3.jpg",
+"photo4.jpg",
+"photo5.jpg",
+"photo6.jpg"
+];
+
+var i = 0;
+setInterval(function(){
+  i = (i+1)%slides.length;
+  document.getElementById("slide").src = slides[i];
+},3000);
+
+function countdown(){
+  var target = new Date("April 15, 2026 00:00:00").getTime();
+  var now = new Date().getTime();
+  var diff = target - now;
+  var days = Math.floor(diff/(1000*60*60*24));
+  document.getElementById("countdown").innerText = days + " days left ❤️";
+}
+setInterval(countdown,1000);
+
+setInterval(function(){
+  var heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="❤";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=Math.random()*20+10+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},800);
+
+</script>
+
+</body>
+</html>
